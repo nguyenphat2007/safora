@@ -1,7 +1,7 @@
 Safora — Chính sách quyền riêng tư 1.16.0
-https://safora-privacy-116.fruitymule128.chatgpt.site
+https://github.com/nguyenphat2007/safora/blob/v1.16.0/public/privacy-policy.html
 
 Tên liên hệ: Safora
 Email: nguyenduyphat0207@gmail.com
-Trang công khai qua Sites, công bố ngày20/12/2026.
+Trang HTML công khai tại GitHub. Sites mirror được publish riêng ngày 20/12/2026.
 Dán URL HTTPS ở trên vào ô Privacy policy URL; không dùng link quy định Google.

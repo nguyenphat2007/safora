@@ -6,8 +6,8 @@ Mở Dashboard, chọn Safora có ID nmeabghiggffbcpljamdkjicmfnkgblm. Không t�
 https://chrome.google.com/webstore/devconsole/33fba079-675f-4c59-a29d-5d697a7fdbf9/nmeabghiggffbcpljamdkjicmfnkgblm/edit
 
 2. CÔNG BỐ ĐÚNG TRANG CHÍNH SÁCH
-Trang chính sách đã công bố bằng Sites:
-https://safora-privacy-116.fruitymule128.chatgpt.site
+Trang chính sách công khai không yêu cầu đăng nhập được công bố tại GitHub:
+https://github.com/nguyenphat2007/safora/blob/v1.16.0/public/privacy-policy.html
 Dùng URL này trong trường chính sách quyền riêng tư của Dashboard. Trang phải hiển thị chính sách của Safora, đủ thu thập/tiếp cận, sử dụng, lưu trữ, chia sẻ, thời hạn/xóa và liên hệ. Tên liên hệ Safora; email nguyenduyphat0207@gmail.com. Xem lại cam kết về xử lý thư hỗ trợ theo thực hành bạn sẽ áp dụng.
 URL developer.chrome.com/docs/webstore/program-policies là quy định Google, KHÔNG phải chính sách của Safora. Tệp HTML có sẵn trong gói giúp đọc ngoại tuyến, nhưng không thay thế URL công khai trong Dashboard.
 Sau công bố, mở URL trong cửa sổ chưa đăng nhập để kiểm tra nội dung và ngày 20/12/2026. Nếu dùng nhà cung cấp hosting mới, kiểm tra bản công khai và công bố thông tin kết nối của nhà cung cấp phù hợp.

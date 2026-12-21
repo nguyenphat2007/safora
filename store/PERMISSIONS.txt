@@ -56,5 +56,5 @@ Không đánh dấu thay cho việc đọc/xác nhận các chứng nhận của
 
 PRIVACY POLICY URL
 URL chính sách Safora 1.16.0 đã công bố:
-https://safora-privacy-116.fruitymule128.chatgpt.site
+https://github.com/nguyenphat2007/safora/blob/v1.16.0/public/privacy-policy.html
 Trang chính sách không yêu cầu đăng nhập. Không điền trang quy định của Google, file:///..., chrome-extension://... hoặc đường dẫn tới tệp trên máy.

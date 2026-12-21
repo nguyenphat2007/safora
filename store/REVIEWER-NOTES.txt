@@ -2,7 +2,7 @@ Safora — item nmeabghiggffbcpljamdkjicmfnkgblm — resubmission version 1.16.0
 
 We are addressing the reported Purple Nickel issue concerning an incomplete privacy policy. The policy for this version explicitly describes locally accessed browsing URLs, request/response headers, website content and cookie/authentication-related data; the purposes of processing; local/session/IndexedDB storage and retention; optional diagnostic logs; backup/deletion controls; filter-host connection metadata; voluntary support email; and Limited Use commitments.
 
-Public privacy policy: https://safora-privacy-116.fruitymule128.chatgpt.site
+Public privacy policy: https://github.com/nguyenphat2007/safora/blob/v1.16.0/public/privacy-policy.html
 Enter this URL in the designated Dashboard field before resubmission. An identical offline copy is bundled as privacy-policy.html and linked visibly from Settings → Quyền riêng tư. The listing and privacy declarations must accompany the package; replacing the ZIP alone does not update those fields.
 
 No Safora account or credentials are needed to test. Install Safora, visit an ordinary HTTP/HTTPS site, open the popup and Settings. Five filter groups are present: advertising, tracking protection, malicious URLs, annoyances and Vietnamese; annoyances is disabled by default. Website exceptions and personal rules are editable. Optional logging is off by default; enabling it is preceded by explanatory text. Disable logging or clear the log to erase Safora's recorded session events.
