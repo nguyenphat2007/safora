@@ -9,9 +9,11 @@ import { preprocessChromiumMV3 } from './shared/filter-preprocessor.ts';
  * Remote text is data for the bundled, untrusted-filter engine, never JavaScript.
  */
 export const ALARM_NAME = 'rea-filter-updates';
-export const UPDATE_SOURCE_URL = 'https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/quick-fixes.txt';
+/** Pin the remote feed to an immutable upstream commit. Refresh this revision during a release review. */
+export const UPDATE_SOURCE_REVISION = 'ed7e8d5528bc4f9cc427591e5f0a89a0b7f37bd7';
+export const UPDATE_SOURCE_URL = `https://raw.githubusercontent.com/uBlockOrigin/uAssets/${UPDATE_SOURCE_REVISION}/filters/quick-fixes.txt`;
 const SOURCE_NAME = 'uBlock Origin — Quick fixes';
-const SOURCE_LICENSE_URL = 'https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE';
+const SOURCE_LICENSE_URL = `https://github.com/uBlockOrigin/uAssets/blob/${UPDATE_SOURCE_REVISION}/LICENSE`;
 const STORAGE_KEY = 'filterUpdateSnapshotV1';
 const MAX_BYTES = 1024 * 1024;
 const MAX_LINES = 10_000;
@@ -128,7 +130,7 @@ async function nativeCompatibility(line: string, index: number, isRegexSupported
     } catch (error) {
       const message = errorText(error);
       const unavailableRedirect = /\$redirect modifier is invalid/.test(message) && node.type === 'NetworkRule' && node.modifiers?.children.some(modifier => /^(?:redirect|redirect-rule)$/.test(modifier.name.value) && !!modifier.value?.value);
-      if (error instanceof UnsupportedModifierError || unavailableRedirect || /Unknown modifier:|Unsupported modifier|not supported|unsupported/i.test(message)) return `unsupported native/MV3 capability: ${message.slice(0, 240)}`;
+      if (error instanceof UnsupportedModifierError || unavailableRedirect || /Unknown modifier:|Unsupported modifier|Invalid modifier:.*cannot be negated|not supported|unsupported/i.test(message)) return `unsupported native/MV3 capability: ${message.slice(0, 240)}`;
       throw new Error(`Quy tắc nguồn không hợp lệ ở dòng ${index + 1}: ${message}`);
     }
   }

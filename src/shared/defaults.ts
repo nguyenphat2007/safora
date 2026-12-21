@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS: Settings = {
   allowlist: [], userRules: '', theme: 'system', logging: false, scriptlets: true,
 };
 export function hostname(url: string): string {
-  try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.hostname.toLowerCase() : ''; } catch { return ''; }
+  try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.hostname.toLowerCase().replace(/\.$/, '') : ''; } catch { return ''; }
 }
 export function matchesDomain(host: string, domain: string): boolean { return host === domain || host.endsWith(`.${domain}`); }
 export function isAllowed(host: string, list: string[]): boolean { return list.some(domain => matchesDomain(host, domain)); }

@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const upstreamPath = fileURLToPath(import.meta.resolve('@adguard/tswebextension/mv3'));
 const upstream = readFileSync(upstreamPath, 'utf8');
 const upstreamSha256 = createHash('sha256').update(upstream).digest('hex');
-assert.equal(upstreamSha256, '3722e1c4db81f14e28f7300a063ba48e26e7751506a266bcb036546bedceb698', 'Review the MessagesApi factory and complete class when the pinned upstream changes');
+assert.equal(upstreamSha256, '005be2b541ae753dbda3767f6a7adc539fb7ebe2e7f86b6bb81be12fb5e9f07c', 'Review the MessagesApi factory and complete class when the pinned upstream changes');
 const classStart = upstream.indexOf('class MessagesApi {');
 const classEnd = upstream.indexOf('\n}\n\n/**', classStart);
 assert(classStart > 0 && classEnd > classStart, 'Cannot locate reviewed MessagesApi class');
@@ -48,7 +48,10 @@ export function createEngineMessageHarness(mode = 'source') {
   const scope = createContext({
     z, URL, structuredClone, counters, live, appContext,
     logger: { trace() {}, debug() {}, error() {} }, MAIN_FRAME_ID: 0,
-    tabsApi: { getTabContext: tabId => ({ info: { url: `https://tab${tabId}.example.test/` } }) },
+    tabsApi: {
+      getTabContext: tabId => ({ info: { url: `https://tab${tabId}.example.test/` } }),
+      getTabFrame: tabId => ({ url: `https://tab${tabId}.example.test/` }),
+    },
     defaultFilteringLog: { publishEvent: event => events.push(structuredClone(event)) },
     CosmeticApi: { getContentScriptData: (documentUrl, tabId, frameId) => {
       counters.cosmeticCalls++;

@@ -4,7 +4,7 @@ export function installYouTubeResponseGuard(): void {
   const { hostname, pathname, protocol, origin } = window.location;
   if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(hostname.toLowerCase())
     || !['http:', 'https:'].includes(protocol) || pathname === '/tv' || pathname.startsWith('/tv/')) return;
-  const marker = Symbol.for('rea.privacy.youtube.response.v1');
+  const marker = Symbol.for('rea.privacy.youtube.response.v2');
   if (Object.prototype.hasOwnProperty.call(window, marker)) return;
   try { Object.defineProperty(window, marker, { value: true }); }
   catch { return; }
@@ -24,6 +24,13 @@ export function installYouTubeResponseGuard(): void {
   const maxArrayLength = 512;
   const adFields = ['adPlacements', 'adSlots', 'playerAds'] as const;
   const quotedAdFields = adFields.map(field => `"${field}"`);
+  // Web player requests are usually same-origin, but some experiments use the
+  // first-party YouTube API host. Both are trusted YouTube endpoints. Other
+  // cross-origin response bodies remain untouched.
+  const apiHosts = new Set([
+    'youtube.com', 'www.youtube.com', 'm.youtube.com',
+    'youtubei.googleapis.com', 'youtube.googleapis.com',
+  ]);
   type Endpoint = 'player' | 'reel';
   type ObjectValue = Record<string, unknown>;
   // Native response URLs are immutable strings. Retain only the most recent decision rather than
@@ -42,7 +49,10 @@ export function installYouTubeResponseGuard(): void {
     lastEndpoint = undefined;
     try {
       const url = new parseURL(value);
-      if (url.origin !== origin) return undefined;
+      const sameOrigin = url.origin === origin;
+      const trustedCrossOrigin = apiHosts.has(url.hostname.toLowerCase())
+        && url.protocol === protocol && !url.port;
+      if ((!sameOrigin && !trustedCrossOrigin) || !['http:', 'https:'].includes(url.protocol)) return undefined;
       const route = url.pathname.match(/^\/youtubei\/v\d+\/(player|reel\/reel_watch_sequence)\/?$/);
       lastEndpoint = route ? route[1] === 'player' ? 'player' : 'reel' : undefined;
       return lastEndpoint;

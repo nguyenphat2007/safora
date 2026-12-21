@@ -1,36 +1,63 @@
 {
   "name": "safora",
-  "version": "1.15.1",
+  "version": "1.16.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.1 || >=26.12.1"
+  },
   "scripts": {
     "build": "npm run typecheck && npm run lint && node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src scripts tests",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:browser": "node scripts/browser-test.mjs",
+    "test:youtube": "node scripts/youtube-browser-test.mjs",
+    "test:youtube:responses": "node scripts/youtube-response-browser-test.mjs",
+    "test:performance": "node scripts/performance-browser-test.mjs",
+    "test:all-web": "node scripts/all-web-browser-test.mjs",
+    "test:statistics": "node scripts/statistics-browser-test.mjs",
     "package:webstore": "npm run build && node scripts/package-webstore.mjs",
-    "test:webstore": "node scripts/webstore-browser-test.mjs"
+    "test:webstore": "node scripts/webstore-browser-test.mjs",
+    "package:unpacked": "npm run build && node scripts/package-unpacked.mjs",
+    "test:vietnam": "node scripts/vietnam-browser-test.mjs",
+    "test:web-coverage": "node scripts/web-coverage-browser-test.mjs",
+    "test:web-performance": "node scripts/web-performance-test.mjs",
+    "test:optimization-performance": "node scripts/optimization-performance-test.mjs",
+    "test:web-expansion": "node scripts/web-expansion-browser-test.mjs",
+    "test:baodautu": "node scripts/baodautu-browser-test.mjs",
+    "test:live-baodautu": "node scripts/live-site-spot-check.mjs",
+    "test:multitab-idle": "node scripts/optimization-performance-test.mjs --idle-only --idle-tabs 4 --idle-ms 45000 --output test-results/multitab-idle-report.json",
+    "audit:filters": "node scripts/audit-filter-upgrade.mjs",
+    "test:ubol": "node scripts/ubol-comparison-functional.mjs",
+    "test:ubol-performance": "node scripts/ubol-comparison-performance.mjs",
+    "test:ubol-live": "node scripts/ubol-comparison-live.mjs",
+    "test:adguard-integration": "node scripts/adguard-integration-browser-test.mjs",
+    "test:adguard-comparison": "node scripts/adguard-comparison-functional.mjs",
+    "test:adguard-performance": "node scripts/adguard-comparison-performance.mjs",
+    "test:adguard-live": "node scripts/adguard-comparison-live.mjs"
   },
   "devDependencies": {
-    "@adguard/dnr-rulesets": "5.0.20261013160024",
-    "@types/chrome": "0.3.6",
-    "@types/node": "26.6.4",
-    "oxlint": "1.87.0",
-    "playwright-core": "1.58.2",
-    "rolldown": "1.2.12",
-    "typescript": "7.0.2"
+    "@adguard/dnr-rulesets": "7.0.20261215195542",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.12",
+    "oxlint": "1.98.0",
+    "playwright-core": "1.66.1",
+    "rolldown": "1.5.1",
+    "typescript": "7.1.2"
   },
   "dependencies": {
-    "@adguard/agtree": "4.3.0",
-    "@adguard/dnr-converter": "2.0.0",
-    "@adguard/tsurlfilter": "6.0.4",
-    "@adguard/tswebextension": "6.0.1"
+    "@adguard/agtree": "5.0.1",
+    "@adguard/dnr-converter": "3.0.1",
+    "@adguard/scriptlets": "3.0.1",
+    "@adguard/tsurlfilter": "7.0.1",
+    "@adguard/tswebextension": "8.0.1"
   },
   "overrides": {
     "@adguard/scriptlets": {
       "js-yaml": "3.15.2"
-    }
+    },
+    "zod": "4.6.6"
   },
   "license": "GPL-3.0-only"
 }

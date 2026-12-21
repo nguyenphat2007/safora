@@ -162,7 +162,7 @@ export async function prepareAdguardAssets(out) {
   for (const name of ['tswebextension', 'tsurlfilter', 'dnr-converter', 'dnr-rulesets', 'scriptlets', 'extended-css']) {
     versions[name] = JSON.parse(await readFile(join(projectRoot, 'node_modules/@adguard', name, 'package.json'), 'utf8')).version;
   }
-  const snapshot = { package: pkg.name, packageVersion: pkg.version, versions, builtAt: new Date().toISOString(), blockIndex: { path: blockIndexPath, bytes: blockIndexBytes, sha256: createHash('sha256').update(blockIndex).digest('hex') }, filters: snapshots, networkRules: snapshots.reduce((sum, source) => sum + source.networkRules, 0), cosmeticRules: snapshots.reduce((sum, source) => sum + source.cosmeticRules, 0) };
+  const snapshot = { package: pkg.name, packageVersion: pkg.version, versions, builtAt: process.env.SAFORA_BUILD_TIMESTAMP || 'reproducible', blockIndex: { path: blockIndexPath, bytes: blockIndexBytes, sha256: createHash('sha256').update(blockIndex).digest('hex') }, filters: snapshots, networkRules: snapshots.reduce((sum, source) => sum + source.networkRules, 0), cosmeticRules: snapshots.reduce((sum, source) => sum + source.cosmeticRules, 0) };
   await writeFile(join(out, 'filter-snapshot.json'), JSON.stringify(snapshot, null, 2));
   const manifestPath = join(out, 'manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));

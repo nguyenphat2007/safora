@@ -4,12 +4,12 @@ Thư mục này giữ nguyên hai nguồn chính thức được dùng trong h�
 
 | Nguồn | Quy tắc nguồn, chưa loại nhánh | Nhánh không hoạt động | Bị loại có lý do | Trùng nguyên văn | Được nhận / DNR |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| uBlock filters – Badware risks, 90003 | 5.003 | 20 | 349 | 8 | 4.626 |
+| uBlock filters – Badware risks, 90003 | 5.003 | 20 | 349 | 8 | 4.660 |
 | Malicious URL Blocklist, 90004 | 1.800 | 0 | 0 | 0 | 1.800 |
 
 Số dòng vật lý gồm bình luận khác với số quy tắc trong bảng. Hai danh sách có thể trùng nội dung với nhau hoặc với các danh sách hiện có; không gộp bỏ quy tắc giữa các danh sách vì mỗi danh sách phải vẫn hoạt động đúng khi được bật/tắt độc lập. Một quy tắc DNR của uBOL có thể gộp rất nhiều tên miền; số DNR không đo độ phủ.
 
-`scripts/ubol-native-pack.mjs` biên dịch bằng AdGuard DNR Converter 2.0.0, tạo dữ liệu phù hợp với bộ máy Safora hiện tại và giữ source map. Tái sử dụng trực tiếp JSON của uBOL sẽ bỏ qua định dạng metadata/source map và quy tắc ưu tiên mà Safora đang dùng. Không nhập mã thực thi, scriptlet, CSS hay cơ chế trang cảnh báo strict-block của uBOL trong bổ sung này.
+`scripts/ubol-native-pack.mjs` biên dịch bằng AdGuard DNR Converter 3.0.1, tạo dữ liệu phù hợp với bộ máy Safora hiện tại và giữ source map. Tái sử dụng trực tiếp JSON của uBOL sẽ bỏ qua định dạng metadata/source map và quy tắc ưu tiên mà Safora đang dùng. Không nhập mã thực thi, scriptlet, CSS hay cơ chế trang cảnh báo strict-block của uBOL trong bổ sung này.
 
 Badware chỉ nhận cú pháp mạng đã kiểm tra. Các dòng chứa modifier không hỗ trợ bị loại toàn bộ, không bỏ riêng modifier rồi biến thành lệnh chặn rộng hơn. 139 dòng cosmetic/scriptlet đang hoạt động và 157 dòng regex đều bị loại; các nhóm còn lại nằm trong `audit-90003.json`. Regex được chủ động giữ ở mức 0 cho bổ sung này, không mô phỏng bộ kiểm tra RE2 của Chrome khi build ngoại tuyến. `!#if` được xử lý theo môi trường Chromium MV3 của Safora, gồm `ext_ubol=false`; các nhánh bị tắt được ghi rõ từng dòng. Không tải nguồn `!#include`.
 

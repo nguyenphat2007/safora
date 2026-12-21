@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const originalPath = fileURLToPath(import.meta.resolve('@adguard/extended-css'));
 const packageRoot = dirname(dirname(originalPath));
-const upstreamSha256 = '45b1e14b0e123a0d4b6bd71a33dabdafa1add789776314f039c587d341041dd0';
+const upstreamSha256 = '11ee4c52bf7ab13b01de24e010d0ea4f0cdcd0c9a07c8af44852fc3bd3274a3c';
 const createTracker = '    const eventTracker = new EventTracker();';
 const stopTracker = '    context.eventTracker.stopTracking();';
 
@@ -22,7 +22,7 @@ export function reuseExtendedCssTracker(source) {
 /** A changed dependency must be reviewed before this narrow lifecycle patch can be built. */
 export async function extendedCssAdapter() {
   const pkg = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '2.2.0', 'Review ExtendedCss lifecycle before upgrading the dependency');
+  assert.equal(pkg.version, '2.3.0', 'Review ExtendedCss lifecycle before upgrading the dependency');
   const source = await readFile(originalPath, 'utf8');
   assert.equal(createHash('sha256').update(source).digest('hex'), upstreamSha256,
     'The upstream ExtendedCss implementation changed; review tracker lifecycle before building');

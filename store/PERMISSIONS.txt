@@ -1,0 +1,60 @@
+CHROME WEB STORE — SAFORA 1.16.0
+Những đoạn tiếng Anh dưới đây dùng cho các trường tương ứng trong Privacy practices / Quyền riêng tư. Đối chiếu với manifest của gói chrome-webstore, không dùng manifest bản nạp thử.
+
+SINGLE PURPOSE
+Block advertising, tracking and listed malicious resources, hide related unwanted page elements and let users control this filtering per website. All browsing-data processing for filtering is local to the browser.
+
+storage
+Persist filter choices, per-site exceptions, personal rules, theme and verified filter-update data on the device. Optional local diagnostics use session storage. Filter caches use local browser storage. No cloud synchronization or analytics upload is implemented.
+
+scripting
+Inject packaged styles and locally bundled filtering/compatibility scripts into permitted websites and frames to hide unwanted elements and apply the user's filter settings. No remote executable script is downloaded.
+
+webNavigation
+Maintain document/frame context and per-site filtering state when pages navigate, including frames and dynamic navigation. This supports filtering and website exceptions, not a browsing-history upload.
+
+webRequest
+Observe request/response lifecycle and headers locally for the bundled filtering engine, frame context and supported cookie-filter rules. Headers can include Cookie/Set-Cookie and authentication-related data. Network blocking uses declarativeNetRequest, not webRequestBlocking. No browsing or header data is sent to a Safora server.
+
+cookies
+Apply matching cookie-filter rules locally using the browser cookie API. Cookie values may include session/authentication information; the engine can read, remove or adjust matching cookies. This is distinct from hiding cookie-consent notices. Cookies are not exported, sold or uploaded by Safora. Separate stealth self-destruct-cookie features are disabled.
+
+alarms
+Schedule bounded checks for updated filter-fix data without continuously keeping the service worker active. The fixed HTTPS endpoint is checked at startup/when due and on a user-requested manual check.
+
+declarativeNetRequest
+Use Chrome's native filtering API for packaged static lists, local personal rules, validated remote network-filter data and per-site exceptions; this performs network blocking locally.
+
+HOST PERMISSIONS: http://*/* and https://*/*
+Safora filters advertisements/trackers across the HTTP/HTTPS websites the user visits. These permissions allow local page/DOM filtering, bundled scriptlets, frame context and per-site exceptions. They also provide URL access for those sites without a separate tabs permission. Users can restrict site access using Chrome controls.
+
+REMOVED FROM STORE PACKAGE
+• declarativeNetRequestFeedback: development-only detailed network feedback.
+• privacy: unused browser privacy-setting controls in this integration.
+• tabs: HTTP/HTTPS host permissions already provide the URL access needed for the current website. Reload/open-settings operations do not require tabs.
+No userScripts, debugger, webRequestBlocking or history permission is requested.
+
+REMOTE CODE
+Select: No, I am not using remote code.
+Explanation: Executable JavaScript, WASM and scriptlet implementations are packaged locally. A fixed HTTPS endpoint at raw.githubusercontent.com provides filter DATA only. Remote scriptlets and unsupported executable/body-modification instructions are rejected by the update sanitizer. This data update does not upload browsing information. Do not describe the extension as making no external requests.
+
+DATA USAGE — DỰ THẢO THEO MÃ ĐÃ KIỂM
+Không chọn “không xử lý/không thu thập dữ liệu người dùng” chỉ vì không có máy chủ nhận dữ liệu. Google yêu cầu công bố cả xử lý tại thiết bị. Đối chiếu tên/mô tả của các ô đang hiển thị trong Dashboard:
+• Web history / Lịch sử web: URL, tên miền và điều hướng được dùng để lọc và áp dụng ngoại lệ; không gọi history API để tải toàn bộ lịch sử Chrome.
+• Website content / Nội dung trang web: DOM, thuộc tính, phần tử và dữ liệu phản hồi liên quan đến lọc nội dung.
+• Authentication information / Thông tin xác thực: cookie/tiêu đề có thể chứa mã phiên; xử lý tại trình duyệt theo quy tắc cookie, không tài khoản Safora và không tải lên.
+• User activity / Hoạt động người dùng: thao tác con trỏ/nhấp trong công cụ chọn phần tử do người dùng chủ động bật; không theo dõi hành vi để quảng cáo hoặc phân tích từ xa.
+• Location / Vị trí: nếu mô tả của ô này bao gồm địa chỉ IP, khai báo IP mà máy chủ phân phối bộ lọc nhận khi phục vụ request. Không có GPS hoặc định vị chính xác; không suy ra vị trí người dùng trong Safora.
+Không tự đánh dấu dữ liệu y tế, tài chính, thông tin liên lạc cá nhân hoặc định danh chỉ từ quyền truy cập website chung. Nếu cách bạn vận hành thực tế có thêm thu thập ngoài các tính năng nêu trên, phải bổ sung khai báo trước khi gửi.
+Email hỗ trợ là kênh người dùng tự gửi, không phải tiện ích tự động đọc hộp thư. Chính sách đã tách rõ kênh này và dữ liệu do máy chủ phân phối nhận.
+
+LIMITED USE — CHỦ DỰ ÁN XÁC NHẬN KHI ĐÚNG VỚI THỰC TẾ
+• Không bán hoặc chuyển giao dữ liệu ngoài các trường hợp được chính sách cho phép.
+• Không dùng/chuyển dữ liệu cho mục đích không liên quan đến chức năng đã công bố.
+• Không dùng/chuyển dữ liệu để xác định mức độ tín nhiệm hoặc cho vay.
+Không đánh dấu thay cho việc đọc/xác nhận các chứng nhận của Google.
+
+PRIVACY POLICY URL
+URL chính sách Safora 1.16.0 đã công bố:
+https://safora-privacy-116.fruitymule128.chatgpt.site
+Trang chính sách không yêu cầu đăng nhập. Không điền trang quy định của Google, file:///..., chrome-extension://... hoặc đường dẫn tới tệp trên máy.

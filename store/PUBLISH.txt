@@ -1,0 +1,41 @@
+SAFORA 1.16.0 — GỬI LẠI SAU TỪ CHỐI PURPLE NICKEL
+Ngày chuẩn bị: 20/12/2026. Chưa gửi xét duyệt. Google quyết định kết quả.
+
+1. DÙNG ĐÚNG MỤC ĐANG CÓ
+Mở Dashboard, chọn Safora có ID nmeabghiggffbcpljamdkjicmfnkgblm. Không tạo mục mới. Ảnh từ chối cho thấy bản 1.6.0; bản thay thế chuẩn bị lần này là 1.16.0.
+https://chrome.google.com/webstore/devconsole/33fba079-675f-4c59-a29d-5d697a7fdbf9/nmeabghiggffbcpljamdkjicmfnkgblm/edit
+
+2. CÔNG BỐ ĐÚNG TRANG CHÍNH SÁCH
+Trang chính sách đã công bố bằng Sites:
+https://safora-privacy-116.fruitymule128.chatgpt.site
+Dùng URL này trong trường chính sách quyền riêng tư của Dashboard. Trang phải hiển thị chính sách của Safora, đủ thu thập/tiếp cận, sử dụng, lưu trữ, chia sẻ, thời hạn/xóa và liên hệ. Tên liên hệ Safora; email nguyenduyphat0207@gmail.com. Xem lại cam kết về xử lý thư hỗ trợ theo thực hành bạn sẽ áp dụng.
+URL developer.chrome.com/docs/webstore/program-policies là quy định Google, KHÔNG phải chính sách của Safora. Tệp HTML có sẵn trong gói giúp đọc ngoại tuyến, nhưng không thay thế URL công khai trong Dashboard.
+Sau công bố, mở URL trong cửa sổ chưa đăng nhập để kiểm tra nội dung và ngày 20/12/2026. Nếu dùng nhà cung cấp hosting mới, kiểm tra bản công khai và công bố thông tin kết nối của nhà cung cấp phù hợp.
+
+3. TẢI ĐÚNG ZIP
+Dùng release/Safora-1.16.0-chrome-webstore.zip ở phần gói/bản dựng của mục cũ. Không dùng các gói unpacked/ui-update/source và không tải cả bộ tài liệu lên làm tiện ích.
+Nếu Dashboard đã có số phiên bản bằng hoặc lớn hơn 1.16.0, cần đổi số bản và dựng/kiểm lại trước khi tải; không chỉ đổi tên ZIP.
+
+4. SỬA HỒ SƠ
+Store listing: thay mô tả bằng store/LISTING.vi.txt; ảnh trong store/assets được chụp lại từ bản dành cho cửa hàng.
+Privacy practices: dùng store/PERMISSIONS.txt cho mục đích, lý do từng quyền, mã từ xa và dữ liệu; điền URL Safora đã kiểm ở bước 2. Khai báo xử lý cục bộ, cookie/DOM và kết nối tải bộ lọc đúng như chính sách. Không chọn “không thu thập” chỉ vì không có telemetry.
+Tên hỗ trợ: Safora. Email hỗ trợ: nguyenduyphat0207@gmail.com. Tên pháp lý/định danh bắt buộc của tài khoản Google vẫn cần đúng giấy tờ; không thay bằng tên thương hiệu ở trường xác minh danh tính.
+
+5. GHI CHÚ CHO NGƯỜI DUYỆT
+Dùng store/REVIEWER-NOTES.txt ở trường hướng dẫn/ghi chú nếu Dashboard cung cấp. Không gửi lời khẳng định đã công bố URL nếu chưa làm bước 2. Không dùng kháng nghị để thay cho sửa chính sách đang thiếu.
+Công bố mã nguồn tương ứng release/Safora-1.16.0-source.zip hoặc repository cùng giấy phép cạnh bản phát hành. ZIP mã nguồn không phải gói tiện ích để nộp.
+
+6. GỬI LẠI
+Kiểm tra bản nháp đã lưu: đúng phiên bản1.16.0, đúng chính sách công khai, mô tả/khai báo khớp, ảnh hiện hành. Sau đó chọn gửi xét duyệt lại trong mục Safora cũ. Chỉ xác nhận chứng nhận/điều khoản khi bạn đã đọc và đồng ý. Không có cam kết chắc chắn được duyệt hoặc thời gian Google phản hồi.
+
+TÁI TẠO
+npm ci → npm run build → node scripts/package-webstore.mjs → node scripts/webstore-browser-test.mjs.
+Sau khi cập nhật ảnh/báo cáo, có thể chạy lại riêng package-webstore.mjs để gói mã nguồn chứa tài liệu/ảnh cuối; không rebuild mã đã kiểm. Kiểm byte ZIP đối chiếu release/chrome-webstore trước giao.
+Bản store bỏ tabs, privacy, declarativeNetRequestFeedback. Bộ lọc mạng/CSS và bảo vệ theo website được giữ; không có biểu đồ mạng chi tiết của bản debug.
+
+NGUỒN GOOGLE ĐÃ ĐỌC
+https://developer.chrome.com/docs/webstore/troubleshooting/#udp-prominent-disclosure
+https://developer.chrome.com/docs/webstore/program-policies/user-data-faq
+https://developer.chrome.com/docs/webstore/cws-dashboard-privacy
+https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements
+https://developer.chrome.com/docs/webstore/program-policies/limited-use

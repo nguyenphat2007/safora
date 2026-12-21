@@ -25,6 +25,7 @@ test('domain exclusions recognize the excluded subtree without excluding sibling
 
 test('hostname accepts web documents and normalization rejects non-domain input', () => {
   assert.equal(hostname('https://NEWS.Example.com/article?q=1'), 'news.example.com');
+  assert.equal(hostname('https://example.com./article'), 'example.com');
   assert.equal(hostname('chrome://extensions'), '');
   assert.equal(hostname('file:///tmp/example.html'), '');
   assert.equal(hostname('not a URL'), '');

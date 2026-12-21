@@ -1,0 +1,27 @@
+Tên: Safora
+Ngôn ngữ: Tiếng Việt
+Email hỗ trợ: nguyenduyphat0207@gmail.com
+Mô tả ngắn: Giảm quảng cáo, hạn chế trình theo dõi và tùy chỉnh bộ lọc nội dung riêng cho từng trang web ngay trên trình duyệt.
+
+MÔ TẢ ĐẦY ĐỦ — SAFORA 1.16.0
+Safora giúp giảm quảng cáo, hạn chế tài nguyên theo dõi và chặn các địa chỉ độc hại có trong bộ lọc khi bạn duyệt web.
+
+DỮ LIỆU VÀ QUYỀN RIÊNG TƯ
+Để lọc nội dung và áp dụng ngoại lệ theo website, Safora xử lý cục bộ địa chỉ URL, thông tin yêu cầu/phản hồi mạng, nội dung trang và cookie liên quan; cookie có thể chứa mã phiên đăng nhập. Những dữ liệu này không được tiện ích tải lên máy chủ của Safora. Khi bạn dùng công cụ chọn phần tử, vị trí con trỏ và phần tử được nhấp được dùng ngay trên trang để tạo quy tắc.
+Cài đặt, website ngoại lệ và quy tắc cá nhân được lưu trong trình duyệt, không đồng bộ đám mây. Nhật ký lọc mặc định tắt; khi bạn bật, tối đa 500 sự kiện được giữ trong phiên và có thể chứa đường dẫn, quy tắc hoặc thuộc tính phần tử riêng tư. Tắt ghi hoặc chọn Xóa nhật ký để xóa các sự kiện này.
+Tiện ích tải bản sửa lỗi qua HTTPS từ raw.githubusercontent.com. Không đính kèm lịch sử duyệt web, cookie, nhật ký hoặc quy tắc cá nhân. Nhà cung cấp tệp vẫn nhận địa chỉ IP và thông tin kết nối thông thường. Chính sách quyền riêng tư mô tả đầy đủ dữ liệu, nơi/thời hạn lưu, bên nhận, cách sao lưu/xóa và liên hệ hỗ trợ; có bản đọc ngoại tuyến tại Cài đặt → Quyền riêng tư.
+
+TÍNH NĂNG
+• Chặn tài nguyên quảng cáo, theo dõi và địa chỉ độc hại theo bộ lọc.
+• Ẩn vùng quảng cáo và thu gọn một số khung trống bằng bộ lọc nội dung.
+• Bật/tắt bảo vệ cho từng website từ cửa sổ tiện ích.
+• Chọn năm nhóm: quảng cáo, chống theo dõi, URL độc hại, phiền nhiễu và tiếng Việt. Nhóm phiền nhiễu tắt mặc định.
+• Quản lý ngoại lệ, quy tắc cá nhân và công cụ chọn phần tử cần chặn.
+• Xuất/nhập cài đặt bằng tệp JSON do bạn quản lý; xem trước khi khôi phục. Tệp không mã hóa và không chứa cookie, nhật ký hay thống kê.
+• Giao diện tiếng Việt, hỗ trợ sáng/tối. Không cần tài khoản Safora.
+
+Bản Chrome Web Store dùng số lần xử lý quy tắc do Chrome tính trên biểu tượng cho trang hiện tại; số đó không phải số quảng cáo duy nhất. Biểu đồ lịch sử và phản hồi mạng chi tiết của bản phát triển không được cung cấp trong bản cửa hàng. Mã thực thi được đóng gói; nguồn cập nhật chỉ cung cấp dữ liệu lọc phù hợp.
+
+Phạm vi chặn phụ thuộc dữ liệu lọc, quyền truy cập và cách website phân phối nội dung. Không cam kết chặn mọi quảng cáo hoặc mọi địa chỉ độc hại. Safora không phải VPN hoặc phần mềm diệt virus. Nếu trang bị ảnh hưởng, bạn có thể tạm tắt bảo vệ hoặc thêm ngoại lệ.
+
+Safora là tiện ích độc lập dùng các thành phần nguồn mở. Nguồn, giấy phép và ghi công được giữ trong gói phát hành; mã nguồn tương ứng được cung cấp riêng cùng bản phát hành. Không dùng gói nạp thử làm gói tải lên cửa hàng.

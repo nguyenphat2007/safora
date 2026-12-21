@@ -132,7 +132,7 @@ async function getState(tabId?: number, includeLogs = true): Promise<AppState> {
     protected: !!host && settings.enabled && !isSiteAllowed(host),
     tab: tab?.id === undefined ? blankTab() : tabStats[tab.id] || blankTab(host), total, logs:includeLogs?logs:[],
     countMode, version: chrome.runtime.getManifest().version,
-    engine:{name:'AdGuard TsWebExtension',version:'6.0.1',packagedNetworkRules:filters.reduce((sum,filter)=>sum+filter.networkRules,0),activeNetworkRules:settings.enabled?filters.filter(filter=>selected.has(filter.group)).reduce((sum,filter)=>sum+filter.networkRules,0):0,filters,warnings:[...recoveryWarnings,...(securityRecoveryWarning?[securityRecoveryWarning]:[])]},
+    engine:{name:'AdGuard TsWebExtension',version:'8.0.1',packagedNetworkRules:filters.reduce((sum,filter)=>sum+filter.networkRules,0),activeNetworkRules:settings.enabled?filters.filter(filter=>selected.has(filter.group)).reduce((sum,filter)=>sum+filter.networkRules,0):0,filters,warnings:[...recoveryWarnings,...(securityRecoveryWarning?[securityRecoveryWarning]:[])]},
     updates:supplementalFailure?{...await loadUpdateState(),status:'error',error:supplementalFailure}:await loadUpdateState(),
   };
 }

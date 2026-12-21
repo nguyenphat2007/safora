@@ -1,13 +1,15 @@
 import { installYouTubeResponseGuard } from './youtube-response.ts';
 
+const YOUTUBE_PAGE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com']);
+
 /** Protect initial globals and early API readers; AdGuard owns network, full scriptlet and SSAP filtering. */
 export function installYouTubeInitialResponseGuard(): void {
   if (typeof window === 'undefined' || window.top !== window) return;
   const { hostname, pathname, protocol } = window.location;
-  if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(hostname.toLowerCase())
+  if (!YOUTUBE_PAGE_HOSTS.has(hostname.toLowerCase())
     || !['http:', 'https:'].includes(protocol) || pathname === '/tv' || pathname.startsWith('/tv/')) return;
   installYouTubeResponseGuard();
-  const marker = Symbol.for('rea.privacy.youtube.initial-response.v1');
+  const marker = Symbol.for('rea.privacy.youtube.initial-response.v2');
   const page = window as unknown as Record<string | symbol, unknown>;
   if (Object.prototype.hasOwnProperty.call(page, marker)) return;
   Object.defineProperty(page, marker, { value: true });
@@ -15,6 +17,28 @@ export function installYouTubeInitialResponseGuard(): void {
   const defineProperty = Object.defineProperty;
   const hiddenField = () => undefined;
   const ignoreFieldAssignment = () => undefined;
+
+  // AdGuard's `set-constant google_ad_status 1` is normally injected after
+  // navigation. YouTube can read this flag from its first parser script, so
+  // install the same narrow constant before any page script executes. This
+  // only covers the status signal and leaves all transport/playback APIs intact.
+  function guardConstant(property: string, value: unknown): void {
+    try {
+      const descriptor = getDescriptor(page, property);
+      if (descriptor && !descriptor.configurable) {
+        if ('value' in descriptor && descriptor.writable) Reflect.set(page, property, value);
+        return;
+      }
+      defineProperty(page, property, {
+        configurable: true,
+        enumerable: descriptor?.enumerable ?? true,
+        get: () => value,
+        set: () => undefined,
+      });
+    } catch {
+      // A locked page global keeps the native engine's later scriptlet fallback.
+    }
+  }
 
   function guardFields(value: unknown, fields: readonly string[]): unknown {
     if (value === null || typeof value !== 'object') return value;
@@ -69,5 +93,6 @@ export function installYouTubeInitialResponseGuard(): void {
 
   guardGlobal('ytInitialPlayerResponse', ['adPlacements', 'adSlots', 'playerAds']);
   guardGlobal('playerResponse', ['adPlacements']);
+  guardConstant('google_ad_status', 1);
 }
 

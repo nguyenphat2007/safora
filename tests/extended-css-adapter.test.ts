@@ -29,16 +29,21 @@ function realm(input: string) {
     observe(_node: unknown, options: typeof observers[number]) { observers.push(options); }
     disconnect() { counts.disconnects++; }
   }
-  const script = input.slice(input.indexOf('const LAST_EVENT_TIMEOUT_MS ='), input.indexOf('const CONTENT_ATTR_PREFIX_REGEXP ='));
+  const script = input.slice(input.indexOf('const EXTENDED_CSS_VERSION ='), input.indexOf('const CONTENT_ATTR_PREFIX_REGEXP ='));
   assert(script.includes('function observeDocument(context)') && script.includes('function disconnectDocument(context)'));
+  const NativeNode = class {};
   const sandbox = vm.createContext({
     document: { documentElement: root },
+    window: { MutationObserver: Observer, WebKitMutationObserver: undefined, Node: NativeNode },
+    Node: NativeNode,
+    navigator: { userAgent: 'fixture' },
     natives: { MutationObserver: Observer }, isSafariBrowser: false,
     _defineProperty: (value: object, key: string, entry: unknown) => Reflect.set(value, key, entry),
   });
   vm.runInContext(`${script}\nglobalThis.lifecycle = { observeDocument, disconnectDocument };`, sandbox);
-  const context: { scheduler: { run(): void }; eventTracker?: unknown } = {
+  const context: { scheduler: { run(): void }; eventTracker?: unknown; parsedRules: never[] } = {
     scheduler: { run() { counts.schedules++; } },
+    parsedRules: [],
   };
   return {
     counts, observers,
@@ -92,7 +97,7 @@ test('ExtendedCss tracker reconnects after every apply and disconnect remains id
 
 test('ExtendedCss adapter verifies dependency provenance, applies only to its owned module and fails closed on drift', async () => {
   const adapter = await extendedCssAdapter();
-  assert.equal(adapter.metadata.version, '2.2.0');
+  assert.equal(adapter.metadata.version, '2.3.0');
   assert.throws(() => adapter.verify(), /not included/);
   assert.equal(adapter.plugin.load(`${modulePath}.other`), null);
   assert.equal(adapter.plugin.load(modulePath)?.code, reuseExtendedCssTracker(source));

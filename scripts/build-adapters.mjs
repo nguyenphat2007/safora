@@ -25,7 +25,7 @@ export function unusedFilterCatalogGuard() {
 /** This adapter is reviewed against one pinned public module and its consumers. */
 export async function compactRulesAdapter() {
   const pkg = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '2.0.0', 'Review the compact hash adapter before upgrading dnr-converter');
+  assert.equal(pkg.version, '3.0.1', 'Review the compact hash adapter before upgrading dnr-converter');
   assert.equal(createHash('sha256').update(await readFile(originalPath)).digest('hex'), originalSha256,
     'The upstream hash-map implementation changed; review its contract before building');
   const metadata = {

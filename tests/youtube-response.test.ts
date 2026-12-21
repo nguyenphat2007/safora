@@ -93,7 +93,6 @@ test('body readers cover no-query, versioned and trailing-slash endpoints but le
     assert.deepEqual(await h.response(JSON.stringify(payload()), route).json(), content());
   }
   for (const route of [
-    'https://m.youtube.com/youtubei/v1/player',
     'https://www.youtube.com.evil.test/youtubei/v1/player',
     'https://www.youtube.com:8443/youtubei/v1/player',
     'http://www.youtube.com/youtubei/v1/player',
@@ -102,6 +101,16 @@ test('body readers cover no-query, versioned and trailing-slash endpoints but le
     'https://www.youtube.com/videoplayback', 'https://www.youtube.com/youtubei/v1/browse',
     '',
   ]) assert.deepEqual(await h.response(JSON.stringify(payload()), route).json(), payload(), route);
+  assert.deepEqual(await h.response(JSON.stringify(payload()), 'https://m.youtube.com/youtubei/v1/player').json(), content());
+}));
+
+test('first-party YouTube API origins receive the same player pruning', () => withRealm(async h => {
+  installYouTubeResponseGuard();
+  for (const host of ['youtubei.googleapis.com', 'youtube.googleapis.com']) {
+    const route = `https://${host}/youtubei/v1/player?key=fixture`;
+    assert.deepEqual(await h.response(JSON.stringify(payload()), route).json(), content(), host);
+  }
+  assert.deepEqual(await h.response(JSON.stringify(payload()), 'https://api.example.test/youtubei/v1/player').json(), payload());
 }));
 
 test('array batches filter only each explicit playerResponse and preserve arbitrary nested payloads', () => withRealm(async h => {
@@ -201,8 +210,8 @@ test('one-entry endpoint cache avoids repeated URL parsing and invalidates acros
   assert.equal(xhr.response, '{"adSlots":[1]}');
   assert.equal(calls, 2, 'The negative decision is cached only while the exact response URL is unchanged');
   h.xhrStates.get(xhr)!.url = 'https://m.youtube.com/youtubei/v1/player';
-  assert.equal(xhr.responseText, '{"adSlots":[1]}');
-  assert.equal(calls, 3, 'A different origin must be checked and left untouched');
+  assert.equal(xhr.responseText, '{}');
+  assert.equal(calls, 3, 'A different trusted YouTube host must be checked and filtered');
   h.xhrStates.get(xhr)!.url = target;
   assert.equal(xhr.responseText, '{}');
   assert.equal(calls, 4, 'Returning to a previous URL recomputes its eligibility');

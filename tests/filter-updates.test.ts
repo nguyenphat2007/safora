@@ -160,6 +160,17 @@ test('unsupported native modifiers and MV3 capabilities omit whole original rule
   assert.equal(active.filter(line => line.startsWith('! REA skipped line')).length, rejected.length);
 });
 
+test('new upstream negative modifiers are skipped individually without rejecting the whole feed', async () => {
+  const h = harness();
+  h.respond(async () => new Response(list(['||intercelestial.com^$~doc,~beacon', '||safe.example.test^$script'].join('\n'))));
+  const state = await h.updater.checkFilterUpdates(true, h.apply);
+  assert.equal(state.status, 'updated');
+  assert.equal(state.ruleCount, 1);
+  assert.equal(state.skippedRules, 1);
+  assert.deepEqual((await h.updater.getActiveUpdateRules()).filter(line => line && !line.startsWith('!')), ['||safe.example.test^$script']);
+  assert.match((await h.updater.getActiveUpdateRules()).find(line => line.startsWith('! REA skipped line'))!, /native\/MV3/);
+});
+
 test('the accepted subscription subset passes actual FilterList and complete native DNR conversion', async () => {
   const h = harness();
   h.respond(async () => new Response(list([

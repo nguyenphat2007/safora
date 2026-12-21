@@ -8,7 +8,7 @@
   },
   "compiler": {
     "package": "@adguard/dnr-converter",
-    "version": "2.0.0"
+    "version": "3.0.1"
   },
   "policy": "Checksum-pinned, reviewed network-only subset; updates require a new packaged release. Reference uBOL release uses different source snapshots; counts are not a parity claim.",
   "filters": [
@@ -50,7 +50,7 @@
         "inactiveRules": 20,
         "rejectedRules": 349,
         "transformedRules": 564,
-        "compiledRules": 4626,
+        "compiledRules": 4660,
         "regexRules": 0,
         "badfilterRules": 0,
         "cancelledRules": 0

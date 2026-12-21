@@ -145,6 +145,9 @@ function withPage(host: string, path: string, run: (page: Record<string | symbol
 test('initial response fields are guarded synchronously without changing streaming, SSAP or content state', () => {
   withPage('www.youtube.com', '/watch', page => {
     installYouTubeInitialResponseGuard();
+    assert.equal(page.google_ad_status, 1);
+    page.google_ad_status = 0;
+    assert.equal(page.google_ad_status, 1);
     const response = { adPlacements: [1], adSlots: [2], playerAds: [3], streamingData: { formats: [{ url: 'content' }] }, playerConfig: { ssapConfig: { enabled: true } }, playabilityStatus: { status: 'OK' } };
     page.ytInitialPlayerResponse = response;
     assert.equal(response.adPlacements, undefined);

@@ -1,11 +1,6 @@
 node_modules/
 dist/
-dist.previous/
-release/
 test-results/
+release/
+dist.previous/
 .build-staging-*/
-.env
-.env.*
-*.log
-.DS_Store
-__MACOSX/

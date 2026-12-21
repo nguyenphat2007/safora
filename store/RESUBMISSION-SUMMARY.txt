@@ -1,0 +1,29 @@
+SAFORA 1.16.0 — BẢN SỬA HỒ SƠ QUYỀN RIÊNG TƯ
+Ngày: 20/12/2026
+
+VẤN ĐỀ
+Google thông báo Purple Nickel: chính sách quyền riêng tư thiếu thông tin. Link quy định của Google không thay thế chính sách của Safora. Chưa truy cập được Dashboard để xác minh URL và khai báo của lần gửi 1.6.0; ảnh và email là bằng chứng người dùng cung cấp.
+
+ĐÃ HOÀN TẤT
+• Chính sách mô tả dữ liệu URL, yêu cầu mạng, nội dung trang, cookie; mục đích sử dụng; nơi và thời hạn lưu; nhật ký; bản sao lưu; kết nối bên ngoài; chia sẻ và xóa dữ liệu.
+• Tên liên hệ: Safora. Email: nguyenduyphat0207@gmail.com, theo xác nhận người dùng.
+• Trang chính sách công khai qua Sites đã trả HTTP 200 khi kiểm tra không đăng nhập:
+https://safora-privacy-116.fruitymule128.chatgpt.site
+• Bản chính sách đọc ngoại tuyến được liên kết rõ tại Cài đặt → Quyền riêng tư. Công tắc nhật ký có mô tả dữ liệu trước khi bật.
+• Bản vá 1.16.0 giữ nguyên bộ máy lọc, dữ liệu lọc và JavaScript chạy so với UI-update-3; chỉ sửa trang HTML, tài liệu, số phiên bản và cấu hình đóng gói cửa hàng.
+• Gói cửa hàng bỏ quyền tabs dư thừa, cùng privacy và quyền phản hồi gỡ lỗi đã loại bỏ trước đó. Không thêm quyền, danh sách lọc hoặc telemetry.
+• Đã cập nhật mô tả cửa hàng, giải trình quyền/dữ liệu, ghi chú người duyệt và ảnh chụp.
+
+KIỂM CHỨNG
+Build, TypeScript, lint và kiểm tra tài nguyên đều đạt. Bảy nhóm kiểm thử gói cửa hàng đạt: khởi động bộ máy lọc; mạng/CSS; popup không cần tabs; bật/tắt theo website; bật và xóa nhật ký; chính sách cục bộ; ảnh cửa hàng và lỗi JavaScript.
+Đây là Chrome thử riêng nạp gói manifest cửa hàng, chưa phải bản được Google ký hoặc xét duyệt. Không chạy lại benchmark CPU/RAM hoặc toàn bộ kiểm thử của các bản trước. Gói ZIP cuối được đối chiếu từng tệp với bản chạy và nguồn hiện có.
+
+VIỆC CÒN LẠI TRÊN GOOGLE
+1. Mở mục Safora hiện có, ID nmeabghiggffbcpljamdkjicmfnkgblm.
+2. Tải Safora-1.16.0-chrome-webstore.zip.
+3. Thay URL chính sách bằng trang Safora ở trên; cập nhật mô tả và khai báo Privacy practices từ các tệp hồ sơ. Đọc và xác nhận các chứng nhận theo thực tế.
+4. Gửi xét duyệt lại. Không tạo mục mới, không dùng ZIP unpacked/source/resubmission-kit làm gói tiện ích.
+
+GIỚI HẠN BÀN GIAO
+Công cụ điều khiển trình duyệt người dùng hiện bị tắt trong Work settings; tác vụ này chưa sửa hoặc gửi hồ sơ trên Chrome Web Store. Google quyết định kết quả, không có bảo đảm được duyệt.
+Trang chính sách được người dùng cho phép công khai. Giấy phép và nguồn giữ trong licenses cùng ZIP nguồn; cung cấp mã nguồn tương ứng cùng việc phân phối tiện ích theo giấy phép dự án.

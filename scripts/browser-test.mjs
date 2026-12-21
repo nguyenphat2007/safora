@@ -84,7 +84,12 @@ try {
   for(let attempt=0;attempt<40&&!(state.tab.cosmetic>0&&state.logs.some(entry=>entry.kind==='cosmetic'));attempt++){await ui.waitForTimeout(250);state=await send({type:'state',tabId});}
   assert(state.tab.cosmetic>0);assert(state.logs.some(entry=>entry.kind==='cosmetic'));assert(state.logs.some(entry=>entry.kind==='network'&&!entry.target.includes('private_token')));
   await ui.waitForFunction(async tabId=>(await chrome.action.getBadgeText({tabId}))==='1',tabId);
-  const badge=await worker.evaluate(tabId=>chrome.action.getBadgeText({tabId}),tabId);assert.equal(badge,'1');
+  let badge = '';
+  for (let attempt = 0; attempt < 40 && badge !== '1'; attempt++) {
+    badge = await worker.evaluate(tabId => chrome.action.getBadgeText({ tabId }), tabId);
+    if (badge !== '1') await ui.waitForTimeout(100);
+  }
+  assert.equal(badge, '1');
   const compactState=await send({type:'state',tabId,includeLogs:false});assert.deepEqual(compactState.logs,[]);assert.equal(compactState.total,state.total);
   results.push('Real network blocked before server; badge, per-tab and global count exactly 1; native and Extended CSS plus MAIN scriptlet apply; cosmetic log reports real hits; network log strips query');
   const coldLog=await context.newPage();
