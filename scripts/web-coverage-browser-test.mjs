@@ -240,13 +240,14 @@ try {
       let tabId = await worker.evaluate(url => chrome.tabs.query({}).then(tabs => tabs.find(tab => tab.url === url)?.id), parentURL); assert(Number.isInteger(tabId));
       async function toggleParent(enabled) {
         const previous = child;
+        const previousTabId = tabId;
         await send({ type: 'toggleSite', tabId, enabled });
-        // Reopen the fixture after the extension's own reload. This avoids
-        // depending on a frame navigation event that can race with the RPC.
-        await page.close();
+        // Chrome can keep the old tab in a reload transition after tabs.reload.
+        // Open a fresh fixture tab instead of closing that transitional target.
         page = await context.newPage();
         await page.goto(parentURL);
-        tabId = await worker.evaluate(url => chrome.tabs.query({}).then(tabs => tabs.find(tab => tab.url === url)?.id), parentURL);
+        tabId = await worker.evaluate(({ url, previousTabId }) => chrome.tabs.query({}).then(tabs =>
+          tabs.find(tab => tab.url === url && tab.id !== previousTabId)?.id ?? tabs.find(tab => tab.url === url)?.id), { url: parentURL, previousTabId });
         assert(Number.isInteger(tabId));
         child = page.frames().find(frame => frame.url().endsWith('/frame-child'));
         assert(child && child !== previous, 'Missing fresh cross-origin iframe after site toggle');
