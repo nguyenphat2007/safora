@@ -7,19 +7,17 @@ Kiểm tra ngày 20/12/2026 bằng advisory registry npm trên lockfile của Sa
 | Phạm vi | Trạng thái hiện tại |
 | --- | --- |
 | `npm audit --omit=dev` | **0 cảnh báo** |
-| `npm audit` toàn bộ cây build | Các nhánh dev/build còn được theo dõi riêng |
+| `npm audit` toàn bộ cây build | **0 cảnh báo** |
 
 - Safora 1.16.0 dùng `@adguard/tswebextension@8.0.1`, `@adguard/tsurlfilter@7.0.1`, `@adguard/agtree@5.0.1`, `@adguard/dnr-converter@3.0.1`, `@adguard/dnr-rulesets@7.0.20261215195542` và `@adguard/scriptlets@3.0.1`.
-- Override root `zod@4.6.6` loại advisory **GHSA-mrhx-c7xc-m3w5** khỏi runtime dependency tree. Typecheck, lint, 161 unit tests, build và browser suites đều đạt sau override.
+- Override root `zod@4.6.6` loại advisory **GHSA-mrhx-c7xc-m3w5** khỏi runtime dependency tree. Override `follow-redirects@1.16.3` loại advisory **GHSA-mrwp-f3q8-3g9p** khỏi nhánh `axios` của rulesets build. Typecheck, lint, 161 unit tests, build và browser suites đều đạt sau các override.
 - Không chạy `npm audit fix --force`. Override được giữ cố định trong `package.json` và `package-lock.json` để tránh thay đổi ngoài phạm vi.
 - Bộ kiểm tra native/DNR loại nguyên quy tắc cập nhật không tương thích thay vì bỏ modifier hoặc làm thất bại toàn bộ nguồn chỉ vì cú pháp riêng của uBlock.
 
 
 ## Rủi ro còn lại ở cây build
 
-Audit toàn bộ cây vẫn cần theo dõi các dependency chỉ phục vụ build, gồm nhánh `axios`/`follow-redirects` và các gói ruleset. Những gói này không được bundle vào runtime extension theo package hiện tại. Đây vẫn là việc cần rà soát khi đổi công cụ build hoặc cập nhật lockfile.
-
-`@adguard/dnr-rulesets` là devDependency để lấy tài nguyên đóng gói. Không đưa pattern glob do website hoặc người dùng cung cấp vào thư viện build này. Audit sạch ở production không thay thế kiểm thử parser, engine và browser.
+Không còn advisory được npm báo trong toàn bộ cây dependency tại thời điểm kiểm tra. Hai override được giữ cố định trong `package.json` và `package-lock.json` cho đến khi các gói upstream nâng ràng buộc trực tiếp. `@adguard/dnr-rulesets` vẫn là devDependency để lấy tài nguyên đóng gói. Không đưa pattern glob do website hoặc người dùng cung cấp vào thư viện build này. Audit sạch không thay thế kiểm thử parser, engine và browser.
 
 
 ## Kiểm tra mã thư viện MV3

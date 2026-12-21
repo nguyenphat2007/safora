@@ -23,4 +23,4 @@ Build tạo 236.109 quy tắc mạng và 130.547 dòng cosmetic/script trong 14 
 - `npm test` đạt 161/161 bài.
 - `npm run test:browser` đạt 18/18 nhóm. `npm run test:youtube:responses` đạt 13/13 kịch bản.
 - `npm run test:webstore`, `npm run test:statistics`, `npm run test:all-web`, `npm run test:vietnam` và `npm run test:web-coverage` đều hoàn tất.
-- Audit production đạt 0 cảnh báo với override `zod@4.6.6`. Override đã được kiểm bằng typecheck, unit test và build.
+- `npm audit --omit=dev` và `npm audit` toàn bộ cây đạt 0 cảnh báo với override `zod@4.6.6` và `follow-redirects@1.16.3`. Các override đã được kiểm bằng typecheck, unit test và build.

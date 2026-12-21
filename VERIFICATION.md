@@ -6,7 +6,7 @@
 - `npm test` đạt **161/161 bài logic**. `npm run test:browser` đạt **18/18 nhóm**. `npm run test:youtube:responses` đạt **13/13**.
 - `npm run test:webstore`, `npm run test:statistics`, `npm run test:all-web`, `npm run test:vietnam` và `npm run test:web-coverage` đều hoàn tất. Vietnam dùng `dist.previous` làm baseline cục bộ khi không có baseline lịch sử riêng.
 - Feed Quick fixes được ghim vào commit `ed7e8d5528bc4f9cc427591e5f0a89a0b7f37bd7`. Lần kiểm tra HTTPS thật tải được 179 quy tắc và bỏ qua 306 dòng không tương thích MV3 hoặc không an toàn, giữ nguyên engine khi có lỗi.
-- `npm audit --omit=dev` hiện **0 cảnh báo** sau khi pin override `zod@4.6.6`. Typecheck, lint, build và toàn bộ test đều đạt với bản override này.
+- `npm audit --omit=dev` và `npm audit` toàn bộ cây hiện **0 cảnh báo** sau khi pin override `zod@4.6.6` và `follow-redirects@1.16.3`. Typecheck, lint, build và toàn bộ test đều đạt với các override này.
 - Webstore ZIP và unpacked ZIP được đóng gói lại sau build cuối, mỗi gói có payload tree SHA-256 được kiểm tra trước khi ghi report.
 
 Các mục bên dưới là bằng chứng lịch sử của những bản trước và giữ nguyên phiên bản của từng lượt.
